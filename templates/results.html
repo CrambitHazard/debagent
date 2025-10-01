@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}Duel Results - {{ debate.concept_a }} vs {{ debate.concept_b }}{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>🥊 {{ debate.concept_a }} vs {{ debate.concept_b }}</h2>
+    <p><strong>Mode:</strong> {{ debate.mode.title() }} | <strong>Generated:</strong> {{ debate.timestamp.strftime('%Y-%m-%d %H:%M:%S') }}</p>
+    
+    <h3>Debate Transcript</h3>
+    {% for turn in debate.turns %}
+        <div class="debate-turn">
+            <div class="speaker">
+                {{ turn.speaker }} ({{ debate.concept_a if turn.speaker == 'A' else debate.concept_b }}):
+            </div>
+            <div>{{ turn.content }}</div>
+        </div>
+    {% endfor %}
+</div>
+
+{% if synthesis %}
+<div class="card">
+    <h2>🔬 Synthesis Analysis</h2>
+    
+    <div class="synthesis-section">
+        <h3>🤝 Overlaps & Common Ground</h3>
+        <ul>
+            {% for overlap in synthesis.overlaps %}
+                <li>{{ overlap }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+    
+    <div class="synthesis-section">
+        <h3>⚔️ Key Conflicts & Tensions</h3>
+        <ul>
+            {% for conflict in synthesis.conflicts %}
+                <li>{{ conflict }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+    
+    <div class="synthesis-section">
+        <h3>💡 Hybrid Ideas & Combinations</h3>
+        {% for idea in synthesis.hybrid_ideas %}
+            <div class="hybrid-idea">
+                <strong>{{ loop.index }}.</strong> {{ idea }}
+            </div>
+        {% endfor %}
+    </div>
+    
+    <div class="synthesis-section">
+        <h3>📝 Summary</h3>
+        <p>{{ synthesis.summary }}</p>
+    </div>
+</div>
+{% endif %}
+
+{% if saved_path %}
+<div class="card">
+    <h3>💾 Saved Results</h3>
+    <p>Complete duel saved to: <code>{{ saved_path }}</code></p>
+    <p>Hybrid ideas have been added to your Project Ideas collection.</p>
+</div>
+{% endif %}
+
+<div class="card" style="text-align: center;">
+    <a href="{{ url_for('index') }}" class="btn">🔄 Start Another Duel</a>
+    <a href="{{ url_for('history') }}" class="btn" style="margin-left: 10px;">📚 View History</a>
+</div>
+{% endblock %}

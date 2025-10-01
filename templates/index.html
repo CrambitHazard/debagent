@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+    <h2>Start a New Knowledge Duel</h2>
+    <p>Enter two concepts to see them debate, then discover hybrid insights and new ideas.</p>
+    
+    <div style="margin-bottom: 20px;">
+        <span class="status-indicator {{ 'status-ok' if connection_ok else 'status-error' }}"></span>
+        <strong>API Status:</strong> {{ 'Connected' if connection_ok else 'Disconnected' }}
+    </div>
+    
+    <form method="POST" action="{{ url_for('run_duel') }}">
+        <div class="form-group">
+            <label for="concept_a">First Concept:</label>
+            <input type="text" id="concept_a" name="concept_a" 
+                   placeholder="e.g., Machine learning, Fire magic, Democracy..." required>
+        </div>
+        
+        <div class="form-group">
+            <label for="concept_b">Second Concept:</label>
+            <input type="text" id="concept_b" name="concept_b" 
+                   placeholder="e.g., Traditional statistics, Ice magic, Autocracy..." required>
+        </div>
+        
+        <div class="form-group">
+            <label for="mode">Debate Mode:</label>
+            <select id="mode" name="mode">
+                <option value="serious">Serious (Academic debate)</option>
+                <option value="creative">Creative (Roleplay duel)</option>
+            </select>
+        </div>
+        
+        <div class="form-group">
+            <label for="turns">Number of turns per side:</label>
+            <select id="turns" name="turns">
+                <option value="2">2 (Quick)</option>
+                <option value="3">3 (Short)</option>
+                <option value="4" selected>4 (Standard)</option>
+                <option value="5">5 (Extended)</option>
+                <option value="6">6 (Long)</option>
+                <option value="8">8 (Very Long)</option>
+                <option value="10">10 (Marathon)</option>
+                <option value="15">15 (Epic)</option>
+                <option value="20">20 (Ultimate)</option>
+            </select>
+        </div>
+        
+        <button type="submit" class="btn">🚀 Start Duel</button>
+    </form>
+</div>
+
+<div class="card">
+    <h3>💡 Example Duels</h3>
+    <p><strong>Serious mode:</strong> "Quantum computing" vs "Classical algorithms" - Watch them use logical fallacies and cherry-pick evidence!</p>
+    <p><strong>Creative mode:</strong> "Fire elemental magic" vs "Time manipulation powers" - Epic personality clashes with 4-6 sentence dramatic turns!</p>
+    <p><strong>Cross-domain:</strong> "Buddhist meditation" vs "Machine learning optimization" - Unexpected connections through realistic debate tactics!</p>
+    <p><em>💬 Each turn now contains 4-6 sentences with real argumentation tactics, logical fallacies, and passionate advocacy!</em></p>
+</div>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Duel History{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>📚 Duel History</h2>
+    
+    {% if duels %}
+        <p>Found {{ duels|length }} saved duels:</p>
+        
+        {% for duel in duels %}
+            <div class="history-item">
+                <h4>{{ duel.concepts }}</h4>
+                <p><strong>Date:</strong> {{ duel.date }} {{ duel.time }} | <strong>Size:</strong> {{ "%.1f"|format(duel.size / 1024) }}KB</p>
+                <p><strong>File:</strong> <code>{{ duel.filename }}</code></p>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>No saved duels found. <a href="{{ url_for('index') }}">Start your first duel!</a></p>
+    {% endif %}
+</div>
+{% endblock %}
